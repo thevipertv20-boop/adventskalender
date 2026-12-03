@@ -1,27 +1,24 @@
-/* ---------- Seitenaufbau ---------- */
-
 .scene {
   --blanket-height: 140px;
+  --snowman-height: 250px;
+  --snowman-feet: 55px;
+  --snowman-space: calc(var(--snowman-height) + var(--snowman-feet) - var(--blanket-height));
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* Schneedecke sitzt mindestens am unteren Fensterrand */
+  min-height: 100vh;
   overflow: hidden;
 }
-
-/* ---------- Schneefall ---------- */
 
 .snow {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  /* Flocken fallen bis in die Hügel der Schneedecke ... */
   bottom: calc(var(--blanket-height) - 60px);
   overflow: hidden;
-  pointer-events: none; /* Klicks gehen durch den Schnee hindurch */
+  pointer-events: none;
   z-index: 0;
-  /* ... und werden dort sanft ausgeblendet */
   mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent 100%);
 }
 
@@ -47,22 +44,20 @@
   }
 }
 
-/* "Bewegung reduzieren" im System aktiv: kein Schnee */
 @media (prefers-reduced-motion: reduce) {
   .snow {
     display: none;
   }
 }
 
-/* ---------- Kalender ---------- */
-
 .page {
   position: relative;
-  z-index: 1; /* Türchen liegen über dem Schnee */
+  z-index: 1;
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
   padding: 24px;
+  padding-bottom: calc(24px + var(--snowman-space));
   text-align: center;
 }
 
@@ -94,7 +89,7 @@ h1 {
 
 .door.open {
   border-style: solid;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 
 .number {
@@ -116,12 +111,10 @@ h1 {
   }
 }
 
-/* ---------- Schneedecke ---------- */
-
 .snow-blanket {
   position: relative;
   z-index: 1;
-  margin-top: auto; /* schiebt die Decke ans Ende der Seite */
+  margin-top: auto;
   height: var(--blanket-height);
   pointer-events: none;
 }
@@ -132,69 +125,34 @@ h1 {
   height: 100%;
 }
 
+.snowman {
+  position: absolute;
+  right: 5%;
+  bottom: var(--snowman-feet);
+  height: var(--snowman-height);
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 4px rgba(120, 150, 190, 0.45));
+}
+
+@media (min-width: 1260px) {
+  .scene {
+    --snowman-space: 0px;
+  }
+
+  .snowman {
+    right: 16px;
+  }
+}
+
 @media (max-width: 600px) {
   .scene {
     --blanket-height: 100px;
+    --snowman-height: 100px;
+    --snowman-feet: 38px;
   }
-}
 
-/* ---------- Große Bildansicht ---------- */
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 10; /* über Schnee und Kalender */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-  background-color: rgba(0, 0, 0, 0.8);
-  cursor: zoom-out;
-  animation: fade-in 0.2s ease-out;
-}
-
-.lightbox-image {
-  width: min(85vw, 85vh, 640px);
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border: 3px solid #f5d76e;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-  cursor: default;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 50%;
-  background-color: #ffffff;
-  color: #333333;
-  font-size: 1.8rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.lightbox-close:hover,
-.lightbox-close:focus-visible {
-  background-color: #f5d76e;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lightbox {
-    animation: none;
+  .snowman {
+    right: 4%;
   }
 }
