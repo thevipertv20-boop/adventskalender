@@ -1,0 +1,33 @@
+<button
+  type="button"
+  class="door"
+  [class.open]="open()"
+  [class.discovered]="discovered()"
+  [attr.aria-label]="label()"
+  [attr.aria-pressed]="open()"
+  (click)="toggled.emit()"
+>
+  @if (open()) {
+    <img [src]="image()" [alt]="'Bild hinter Türchen ' + number()" />
+
+    <span class="door-panel" aria-hidden="true">
+      <span class="number">{{ number() }}</span>
+    </span>
+
+    @if (celebrate()) {
+      <span class="stars" aria-hidden="true">
+        @for (star of stars; track $index) {
+          <span
+            class="star"
+            [style.left.%]="star.x"
+            [style.top.%]="star.y"
+            [style.animation-delay.s]="star.delay"
+            >★</span
+          >
+        }
+      </span>
+    }
+  } @else {
+    <span class="number">{{ number() }}</span>
+  }
+</button>

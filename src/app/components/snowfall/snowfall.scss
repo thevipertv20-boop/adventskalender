@@ -1,0 +1,37 @@
+:host {
+  position: absolute;
+  inset: 0 0 calc(var(--blanket-height) - 60px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent 100%);
+}
+
+.flake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background-color: var(--color-snow);
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.55);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: top, transform;
+}
+
+@keyframes snowfall {
+  from {
+    top: -10px;
+    transform: translateX(0);
+  }
+  to {
+    top: 100%;
+    transform: translateX(var(--drift, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    display: none;
+  }
+}

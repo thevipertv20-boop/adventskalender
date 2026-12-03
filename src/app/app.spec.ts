@@ -6,8 +6,7 @@ describe('App', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+    }).compileComponents();
   });
 
   it('should create the app', () => {
@@ -58,7 +57,7 @@ describe('App', () => {
     await fixture.whenStable();
     expect(door.querySelector('img')).toBeNull();
     expect(door.querySelector('.number')?.textContent?.trim()).toBe('1');
-    expect(door.getAttribute('aria-label')).toBe('Türchen 1 öffnen');
+    expect(door.getAttribute('aria-label')).toBe('Türchen 1 öffnen, schon entdeckt');
   });
 
   it('should render the snow blanket below the calendar', async () => {
@@ -96,7 +95,9 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.progress')?.textContent?.trim()).toBe('2 von 24 Türchen entdeckt');
+    expect(compiled.querySelector('.progress')?.textContent?.trim()).toBe(
+      '2 von 24 Türchen entdeckt',
+    );
     expect(compiled.querySelectorAll('.door img').length).toBe(0);
   });
 
@@ -105,7 +106,9 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.progress')?.textContent?.trim()).toBe('3 von 24 Türchen entdeckt');
+    expect(compiled.querySelector('.progress')?.textContent?.trim()).toBe(
+      '3 von 24 Türchen entdeckt',
+    );
     expect(localStorage.getItem('adventskalender-geoeffnet')).toBeNull();
   });
 
